@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: USERNAME/NAMA-REPO
+  repo: muhammadalfakhri87-spec/news-update-musapp
   branch: main
 
 media_folder: "images/uploads"
