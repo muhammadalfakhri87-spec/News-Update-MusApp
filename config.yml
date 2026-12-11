@@ -10,21 +10,14 @@ collections:
   - name: "berita"
     label: "Berita & Update"
     folder: "_data"
-    create: false
-    files:
-      - name: "berita"
-        label: "Daftar Berita"
-        file: "_data/berita.json"
-        fields:
-          - label: "Berita"
-            name: "items"
-            widget: "list"
-            fields:
-              - { label: "Judul", name: "judul", widget: "string" }
-              - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
-              - { label: "Kategori", name: "kategori", widget: "select", options: ["Rilis", "Fitur", "Cerita", "Update"] }
-              - { label: "Ringkasan", name: "ringkasan", widget: "text" }
-              - { label: "Gambar (opsional)", name: "gambar", widget: "image", required: false }
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Judul", name: "judul", widget: "string" }
+      - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD" }
+      - { label: "Kategori", name: "kategori", widget: "string" }
+      - { label: "Ringkasan", name: "ringkasan", widget: "text" }
+      - { label: "Gambar (opsional)", name: "gambar", widget: "image", required: false }
 
   - name: "pengaturan"
     label: "Teks Halaman"
