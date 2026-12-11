@@ -1,0 +1,45 @@
+backend:
+  name: github
+  repo: USERNAME/NAMA-REPO
+  branch: main
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "berita"
+    label: "Berita & Update"
+    folder: "_data"
+    create: false
+    files:
+      - name: "berita"
+        label: "Daftar Berita"
+        file: "_data/berita.json"
+        fields:
+          - label: "Berita"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Judul", name: "judul", widget: "string" }
+              - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Kategori", name: "kategori", widget: "select", options: ["Rilis", "Fitur", "Cerita", "Update"] }
+              - { label: "Ringkasan", name: "ringkasan", widget: "text" }
+              - { label: "Gambar (opsional)", name: "gambar", widget: "image", required: false }
+
+  - name: "pengaturan"
+    label: "Teks Halaman"
+    folder: "_data"
+    create: false
+    files:
+      - name: "pengaturan"
+        label: "Teks Hero, CTA, Footer"
+        file: "_data/pengaturan.json"
+        fields:
+          - { label: "Badge Gratis", name: "badge", widget: "string" }
+          - { label: "Judul Hero", name: "heroJudul", widget: "string" }
+          - { label: "Subjudul Hero", name: "heroSub", widget: "string" }
+          - { label: "Judul CTA", name: "ctaJudul", widget: "string" }
+          - { label: "Subjudul CTA", name: "ctaSub", widget: "string" }
+          - { label: "Tombol CTA", name: "ctaTombol", widget: "string" }
+          - { label: "Teks Footer", name: "footerTeks", widget: "string" }
+          - { label: "Copyright Footer", name: "footerCopy", widget: "string" }
