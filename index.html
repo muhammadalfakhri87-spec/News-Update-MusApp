@@ -3,9 +3,229 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Admin — MusApp</title>
+<title>MusApp — News & Update</title>
+<style>
+  :root {
+    --navy: #1A2B4C;
+    --tosca: #0FA3A3;
+    --bg: #FCFCFA;
+    --text: #2B2B2B;
+    --muted: #7A7A7A;
+    --line: #E8E8E4;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.active { opacity: 1; transform: translateY(0); }
+  .reveal.d1 { transition-delay: 0.05s; }
+  .reveal.d2 { transition-delay: 0.15s; }
+  .reveal.d3 { transition-delay: 0.25s; }
+  .reveal.d4 { transition-delay: 0.35s; }
+
+  @keyframes floatBold {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes breatheBold {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.85; }
+  }
+  b, strong, h1, h2, h3, .logo, .free-badge {
+    display: inline-block;
+    animation: floatBold 4s ease-in-out infinite;
+  }
+  .news-item h2 { animation-duration: 5s; }
+  .free-badge { animation: floatBold 4s ease-in-out infinite, breatheBold 3s ease-in-out infinite; }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0;
+    position: sticky;
+    top: 0;
+    background: rgba(252, 252, 250, 0.85);
+    backdrop-filter: blur(10px);
+    z-index: 10;
+  }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-weight: 700; font-size: 20px; letter-spacing: -0.5px; color: var(--navy); }
+  .logo span { color: var(--tosca); }
+  nav a { color: var(--muted); text-decoration: none; font-size: 14px; margin-left: 24px; transition: color 0.2s; }
+  nav a:hover { color: var(--navy); }
+
+  .hero { padding: 72px 0 56px; }
+  .hero h1 { font-size: 40px; line-height: 1.2; letter-spacing: -1px; color: var(--navy); margin-bottom: 16px; font-weight: 700; }
+  .hero p { font-size: 17px; color: var(--muted); max-width: 520px; }
+
+  .free-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: #EAF6F6; color: var(--tosca);
+    padding: 8px 18px; border-radius: 100px;
+    font-size: 13px; font-weight: 700; letter-spacing: 0.3px;
+    margin-bottom: 20px;
+  }
+
+  .section-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--tosca); font-weight: 600; margin-bottom: 24px; }
+
+  .news-list { border-top: 1px solid var(--line); }
+  .news-item { display: block; padding: 32px 0; border-bottom: 1px solid var(--line); text-decoration: none; color: inherit; transition: transform 0.3s ease; }
+  .news-item:hover { transform: translateX(4px); }
+  .news-meta { font-size: 13px; color: var(--muted); margin-bottom: 8px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .tag { background: #EAF6F6; color: var(--tosca); padding: 2px 10px; border-radius: 100px; font-size: 11px; font-weight: 600; letter-spacing: 0.3px; }
+  .news-item h2 { font-size: 21px; color: var(--navy); margin-bottom: 8px; font-weight: 600; letter-spacing: -0.3px; }
+  .news-item p { font-size: 15px; color: var(--muted); max-width: 600px; }
+  .news-item img { width: 100%; border-radius: 12px; margin-bottom: 16px; display: block; }
+
+  .cta { margin: 64px 0; padding: 40px; background: var(--navy); border-radius: 16px; text-align: center; }
+  .cta h3 { color: #fff; font-size: 24px; margin-bottom: 8px; font-weight: 700; letter-spacing: -0.5px; }
+  .cta p { color: #A8B2C4; font-size: 14px; margin-bottom: 24px; }
+  .cta a { display: inline-block; background: var(--tosca); color: #fff; padding: 12px 28px; border-radius: 100px; text-decoration: none; font-size: 14px; font-weight: 600; transition: transform 0.2s; }
+  .cta a:hover { transform: translateY(-2px); }
+
+  footer { border-top: 1px solid var(--line); padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 13px; }
+  footer .logo { margin-bottom: 8px; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 30px; }
+    .hero { padding: 48px 0 40px; }
+    nav a { margin-left: 16px; font-size: 13px; }
+    .cta { padding: 32px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    b, strong, h1, h2, h3, .logo, .free-badge { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
 </head>
 <body>
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">Mus<span>App</span></div>
+      <nav>
+        <a href="#berita">News</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="free-badge reveal" id="badge">✦ 100% Gratis — Tanpa Langganan</div>
+      <h1 class="reveal d1" id="heroJudul">News &amp; Update</h1>
+      <p class="reveal d2" id="heroSub">Catatan terbaru dari perjalanan MusApp — dari musa, untuk karya.</p>
+    </section>
+
+    <section id="berita">
+      <div class="section-label reveal">Terbaru</div>
+      <div class="news-list" id="newsList"></div>
+    </section>
+
+    <section class="cta reveal" id="tentang">
+      <h3 id="ctaJudul">MusApp 100% Gratis</h3>
+      <p id="ctaSub">Tanpa langganan. Tanpa biaya tersembunyi. Semua fitur, untuk semua orang.</p>
+      <a href="#" id="ctaTombol">Coba Sekarang</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="logo">Mus<span style="color:var(--tosca)">App</span></div>
+      <div id="footerTeks">Dari musa, untuk karya.</div>
+      <div style="margin-top:12px" id="footerCopy">© 2026 MusApp. 100% gratis, selamanya.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Muat pengaturan (hero, CTA, footer)
+    fetch('/_data/pengaturan.json')
+      .then(r => r.json())
+      .then(d => {
+        if (d.badge) document.getElementById('badge').textContent = d.badge;
+        if (d.heroJudul) document.getElementById('heroJudul').textContent = d.heroJudul;
+        if (d.heroSub) document.getElementById('heroSub').textContent = d.heroSub;
+        if (d.ctaJudul) document.getElementById('ctaJudul').textContent = d.ctaJudul;
+        if (d.ctaSub) document.getElementById('ctaSub').textContent = d.ctaSub;
+        if (d.ctaTombol) document.getElementById('ctaTombol').textContent = d.ctaTombol;
+        if (d.footerTeks) document.getElementById('footerTeks').textContent = d.footerTeks;
+        if (d.footerCopy) document.getElementById('footerCopy').textContent = d.footerCopy;
+      })
+      .catch(() => {});
+
+    // Ambil daftar berita dari folder _data
+    fetch('https://api.github.com/repos/muhammadalfakhri87-spec/news-update-musapp/contents/_data')
+      .then(res => res.json())
+      .then(files => {
+        const list = document.getElementById('newsList');
+        if (!Array.isArray(files)) return; 
+        
+        const newsFiles = files.filter(f => f.name !== 'pengaturan.json' && f.name !== 'berita.json');
+        newsFiles.sort((a, b) => b.name.localeCompare(a.name));
+
+        newsFiles.forEach((file, i) => {
+          fetch(file.download_url)
+            .then(r => r.text())
+            .then(text => {
+              let item = {};
+              if (file.name.endsWith('.md')) {
+                const parts = text.split('---');
+                if (parts.length >= 3) {
+                  const meta = parts[1];
+                  const body = parts[2].trim();
+                  meta.split('\n').forEach(line => {
+                    const [key, ...val] = line.split(':');
+                    if (key && val.length) item[key.trim()] = val.join(':').trim().replace(/^['"]|['"]$/g, '');
+                  });
+                  item.ringkasan = body;
+                }
+              } else {
+                item = JSON.parse(text);
+              }
+
+              const a = document.createElement('a');
+              a.href = '#';
+              a.className = 'news-item reveal d' + ((i % 4) + 1);
+              let html = '';
+              
+              if (item.gambar) {
+                  html += `<img src="${item.gambar}" alt="${item.judul}">`;
+              }
+              
+              html += `<div class="news-meta"><span class="tag">${item.kategori || 'Update'}</span><span>${item.tanggal || ''}</span></div>`;
+              html += `<h2>${item.judul || ''}</h2>`;
+              html += `<p>${item.ringkasan || ''}</p>`;
+              a.innerHTML = html;
+              
+              list.appendChild(a);
+
+              const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                  }
+                });
+              }, { threshold: 0.15 });
+              observer.observe(a);
+            });
+        });
+      })
+      .catch(err => console.log('Belum ada berita', err));
+  </script>
+
 </body>
 </html>
