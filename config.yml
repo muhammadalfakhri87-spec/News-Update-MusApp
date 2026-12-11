@@ -9,9 +9,9 @@ public_folder: "/images/uploads"
 collections:
   - name: "berita"
     label: "Berita & Update"
-    folder: "berita"
+    folder: "_data"
     create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    slug: "{{slug}}"
     fields:
       - { label: "Judul", name: "judul", widget: "string" }
       - { label: "Tanggal", name: "tanggal", widget: "datetime", format: "YYYY-MM-DD" }
