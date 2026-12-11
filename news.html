@@ -1,0 +1,84 @@
+<script>
+  // Muat pengaturan (hero, CTA, footer)
+  fetch('/_data/pengaturan.json')
+    .then(r => r.json())
+    .then(d => {
+      if (d.badge) document.getElementById('badge').textContent = d.badge;
+      if (d.heroJudul) document.getElementById('heroJudul').textContent = d.heroJudul;
+      if (d.heroSub) document.getElementById('heroSub').textContent = d.heroSub;
+      if (d.ctaJudul) document.getElementById('ctaJudul').textContent = d.ctaJudul;
+      if (d.ctaSub) document.getElementById('ctaSub').textContent = d.ctaSub;
+      if (d.ctaTombol) document.getElementById('ctaTombol').textContent = d.ctaTombol;
+      if (d.footerTeks) document.getElementById('footerTeks').textContent = d.footerTeks;
+      if (d.footerCopy) document.getElementById('footerCopy').textContent = d.footerCopy;
+    })
+    .catch(() => {});
+
+  // Ambil daftar berita dari folder _data (karena Decap menyimpannya sebagai file)
+  fetch('https://api.github.com/repos/muhammadalfakhri87-spec/news-update-musapp/contents/_data')
+    .then(res => res.json())
+    .then(files => {
+      const list = document.getElementById('newsList');
+      if (!Array.isArray(files)) return; 
+      
+      // Saring agar hanya mengambil file berita (bukan file pengaturan)
+      const newsFiles = files.filter(f => f.name !== 'pengaturan.json' && f.name !== 'berita.json');
+      
+      // Urutkan dari yang paling baru
+      newsFiles.sort((a, b) => b.name.localeCompare(a.name));
+
+      newsFiles.forEach((file, i) => {
+        fetch(file.download_url)
+          .then(r => r.text())
+          .then(text => {
+            let item = {};
+            // Karena file dari Decap berformat Markdown, kita baca formatnya
+            if (file.name.endsWith('.md')) {
+              const parts = text.split('---');
+              if (parts.length >= 3) {
+                const meta = parts[1];
+                const body = parts[2].trim();
+                meta.split('\n').forEach(line => {
+                  const [key, ...val] = line.split(':');
+                  if (key && val.length) item[key.trim()] = val.join(':').trim().replace(/^['"]|['"]$/g, '');
+                });
+                item.ringkasan = body;
+              }
+            } else {
+              item = JSON.parse(text);
+            }
+
+            const a = document.createElement('a');
+            a.href = '#';
+            a.className = 'news-item reveal d' + ((i % 4) + 1);
+            let html = '';
+            
+            // Tampilkan gambar jika ada
+            if (item.gambar) {
+                // Jika gambar di-upload lewat Decap, path-nya butuh disesuaikan
+                let imgUrl = item.gambar;
+                html += `<img src="${imgUrl}" alt="${item.judul}">`;
+            }
+            
+            html += `<div class="news-meta"><span class="tag">${item.kategori || 'Update'}</span><span>${item.tanggal || ''}</span></div>`;
+            html += `<h2>${item.judul || ''}</h2>`;
+            html += `<p>${item.ringkasan || ''}</p>`;
+            a.innerHTML = html;
+            
+            list.appendChild(a);
+
+            // Animasi muncul
+            const observer = new IntersectionObserver((entries) => {
+              entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add('active');
+                  observer.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.15 });
+            observer.observe(a);
+          });
+      });
+    })
+    .catch(err => console.log('Belum ada berita', err));
+</script>
